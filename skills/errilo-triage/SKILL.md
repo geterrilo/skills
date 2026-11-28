@@ -36,6 +36,7 @@ Return a short table, one row per issue: rank, issue id and title, users affecte
 
 - **Fix**: a bug in the application code. Offer to fix it with the `errilo-fix-issue` skill.
 - **Ignore**: noise the team cannot act on, such as an error raised by a browser extension or a bot.
+- **Ignore for a while**: a known or passing error that is not worth fixing now, such as a third-party outage or a deprecated feature. Propose an `ignored` status with `ignore_until` (a date, for example in a week) or `ignore_occurrences` (for example 100 more events): Errilo reopens the issue and alerts as a regression if it keeps happening.
 - **Assign**: the fix needs someone who knows that part of the code. Propose who, if the user tells you.
 
 Then stop and let the user choose.
