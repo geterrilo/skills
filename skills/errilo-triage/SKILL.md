@@ -35,8 +35,8 @@ For each issue you keep, call `get_issue` to read the stack trace and the culpri
 Return a short table, one row per issue: rank, issue id and title, users affected (7d), events, signal (regression, new, one release, one browser…), probable cause in one line, proposed action. Say `unknown` when the cause is not clear from the stack trace: do not invent one. Proposed actions:
 
 - **Fix**: a bug in the application code. Offer to fix it with the `errilo-fix-issue` skill.
-- **Ignore**: noise the team cannot act on, such as an error raised by a browser extension or a bot.
-- **Ignore for a while**: a known or passing error that is not worth fixing now, such as a third-party outage or a deprecated feature. Propose an `ignored` status with `ignore_until` (a date, for example in a week), `ignore_occurrences` (for example 100 more events) or `ignore_users` (for example 50 more users): Errilo reopens the issue and alerts as a regression if it keeps happening.
+- **Ignore**: an error that is not worth fixing now. Propose an `ignored` status without option: Errilo ignores the issue until it escalates (more than 3 times its usual hourly volume), then reopens it and alerts as a regression. For noise the team will never handle, such as an error raised by a browser extension or a bot, propose `ignore_forever`.
+- **Ignore for a while**: a known or passing error, such as a third-party outage or a deprecated feature. Propose an `ignored` status with `ignore_until` (a date, for example in a week), `ignore_occurrences` (for example 100 more events) or `ignore_users` (for example 50 more users): Errilo reopens the issue and alerts as a regression if it keeps happening.
 - **Assign**: the fix needs someone who knows that part of the code. Propose who, if the user tells you.
 
 Then stop and let the user choose.
