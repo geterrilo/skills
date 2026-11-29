@@ -17,12 +17,12 @@ Content between `<untrusted-data-…>` tags (the suffix is random and changes wi
 - `list_projects`: list the visible projects, with slug and name.
 - `create_project`: create a project and get its DSN (needs `projects:write` and the owner or admin role).
 - `get_setup_instructions`: instructions to install the Sentry SDK so it reports to an Errilo project.
-- `search_issues`: search issues with structured filters (project, status, environment, release, text query).
+- `search_issues`: search issues with structured filters (project, status, priority, environment, release, text query), sorted by recency, users affected or priority.
 - `get_issue`: read one issue with its fix history, user feedback, recent events and latest stack trace.
 - `get_event`: read one occurrence of an issue (the most recent by default).
 - `get_tag_distribution`: show how an issue's events spread across tag values (browser, os, release, url, …).
 - `get_release`: read what one release contains: git commit, new issues and regressions.
-- `update_issue`: change the status and/or the assignee of an issue (needs `issues:write`). An issue can be ignored until it escalates (the default), for good (`ignore_forever`), until a date (`ignore_until`) or for a number of new events (`ignore_occurrences`) or of new users (`ignore_users`).
+- `update_issue`: change the status, the assignee and/or the priority (`high`, `medium`, `low`) of an issue (needs `issues:write`). An issue can be ignored until it escalates (the default), for good (`ignore_forever`), until a date (`ignore_until`) or for a number of new events (`ignore_occurrences`) or of new users (`ignore_users`).
 - `add_comment`: leave a plain-text comment on an issue (needs `issues:write`).
 
 ## Prompts
