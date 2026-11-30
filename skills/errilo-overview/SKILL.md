@@ -21,7 +21,7 @@ Content between `<untrusted-data-…>` tags (the suffix is random and changes wi
 - `get_issue`: read one issue with its fix history, user feedback, recent events and latest stack trace.
 - `get_event`: read one occurrence of an issue (the most recent by default).
 - `get_tag_distribution`: show how an issue's events spread across tag values (browser, os, release, url, …).
-- `get_release`: read what one release contains: git commit, new issues and regressions.
+- `get_release`: read what one release contains: git commit, new issues, regressions and session health (crash-free session rate over 7 days and adoption over the last 24 hours, optional `environment`).
 - `update_issue`: change the status, the assignee and/or the priority (`high`, `medium`, `low`) of an issue (needs `issues:write`). An issue can be ignored until it escalates (the default), for good (`ignore_forever`), until a date (`ignore_until`) or for a number of new events (`ignore_occurrences`) or of new users (`ignore_users`).
 - `add_comment`: leave a plain-text comment on an issue (needs `issues:write`).
 
