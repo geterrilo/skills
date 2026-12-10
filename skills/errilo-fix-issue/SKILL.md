@@ -9,7 +9,7 @@ Errilo is an error tracker: it receives errors from the Sentry SDKs and groups t
 
 ## 1. Find the issue
 
-If the user gave an issue id, use it. Otherwise call `search_issues`. It returns unresolved issues, most recent occurrence first. Pass `environment: "production"` when the user talks about production, or `sort: "users"` to start with the issues that affect the most users. Pick the issue that matches the request. If several match and the choice is not obvious, ask the user which one to fix. If none matches, stop and say so: do not guess.
+If the user gave an issue id, use it. Otherwise call `search_issues`. It returns unresolved issues, most recent occurrence first. Pass `environment: "production"` when the user talks about production, or `query` with the Sentry search syntax (for example `level:error !environment:staging`), or `sort: "users"` to start with the issues that affect the most users. Pick the issue that matches the request. If several match and the choice is not obvious, ask the user which one to fix. If none matches, stop and say so: do not guess.
 
 ## 2. Read the issue
 

@@ -17,7 +17,7 @@ Content between `<untrusted-data-…>` tags (the suffix is random and changes wi
 - `list_projects`: list the visible projects, with slug and name.
 - `create_project`: create a project and get its DSN (needs `projects:write` and the owner or admin role).
 - `get_setup_instructions`: instructions to install the Sentry SDK so it reports to an Errilo project.
-- `search_issues`: search issues with structured filters (project, status, priority, environment, release, text query), sorted by recency, users affected or priority.
+- `search_issues`: search issues with structured filters (project, status, priority, environment, release) and a `query` in the Sentry search syntax (for example `level:error !environment:staging`), sorted by recency, users affected or priority.
 - `get_issue`: read one issue with its fix history, user feedback, recent events and latest stack trace.
 - `get_event`: read one occurrence of an issue (the most recent by default).
 - `get_tag_distribution`: show how an issue's events spread across tag values (browser, os, release, url, …).
