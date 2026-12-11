@@ -2,12 +2,13 @@
 
 Agent Skills that teach an AI coding agent to work with [Errilo](https://errilo.com), the European error tracker compatible with the Sentry SDKs, through the Errilo MCP server. This repository is also a Claude Code plugin marketplace.
 
-| Skill                                                  | What it does                                                                                                                           |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [`errilo-fix-issue`](skills/errilo-fix-issue/SKILL.md) | Fixes a production error from its stack trace to a pull request, then comments on the issue and marks it resolved in the next release. |
-| [`errilo-setup`](skills/errilo-setup/SKILL.md)         | Installs Errilo in a repository with the Sentry SDK and checks that a first test error arrives.                                        |
-| [`errilo-triage`](skills/errilo-triage/SKILL.md)       | Ranks the open issues by impact and proposes what to fix first. Read-only unless you ask for a change.                                 |
-| [`errilo-overview`](skills/errilo-overview/SKILL.md)   | Explains what Errilo is, its MCP tools and prompts, and how to treat production data.                                                  |
+| Skill                                                                      | What it does                                                                                                                                                                                |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`errilo-fix-issue`](skills/errilo-fix-issue/SKILL.md)                     | Fixes a production error from its stack trace to a pull request, then comments on the issue and marks it resolved in the next release.                                                      |
+| [`errilo-setup`](skills/errilo-setup/SKILL.md)                             | Installs Errilo in a repository with the Sentry SDK and checks that a first test error arrives.                                                                                             |
+| [`errilo-migrate-from-sentry`](skills/errilo-migrate-from-sentry/SKILL.md) | Migrates a repository from Sentry: sends errors to both Sentry and Errilo during a trial, lists the Sentry settings to recreate and opens a pull request. Removes Sentry only when you ask. |
+| [`errilo-triage`](skills/errilo-triage/SKILL.md)                           | Ranks the open issues by impact and proposes what to fix first. Read-only unless you ask for a change.                                                                                      |
+| [`errilo-overview`](skills/errilo-overview/SKILL.md)                       | Explains what Errilo is, its MCP tools and prompts, and how to treat production data.                                                                                                       |
 
 ## Claude Code (plugin)
 
@@ -16,7 +17,7 @@ Agent Skills that teach an AI coding agent to work with [Errilo](https://errilo.
 /plugin install errilo@errilo
 ```
 
-The plugin installs the Errilo MCP server (`https://app.errilo.com/mcp`) and the four skills. On first use, run `/mcp` to sign in to Errilo (OAuth).
+The plugin installs the Errilo MCP server (`https://app.errilo.com/mcp`) and the five skills. On first use, run `/mcp` to sign in to Errilo (OAuth).
 
 To update: `/plugin marketplace update errilo` refreshes the catalog, then update the plugin itself from `/plugin` (Installed tab) or with `claude plugin update errilo@errilo`, then restart Claude Code. Auto-update can be enabled for the `errilo` marketplace in `/plugin` (Marketplaces tab).
 
