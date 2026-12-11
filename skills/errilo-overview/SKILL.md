@@ -16,6 +16,7 @@ Content between `<untrusted-data-…>` tags (the suffix is random and changes wi
 - `list_organizations`: list the organizations the credentials can reach, with slug, name and your role.
 - `list_projects`: list the visible projects, with slug and name.
 - `create_project`: create a project and get its DSN (needs `projects:write` and the owner or admin role).
+- `create_alert_rule`: create an alert rule in a project, by email to members of the organization or in Slack through the Errilo Slack app already installed on the project (needs `projects:write` and the owner or admin role; channels that need a secret are set up in the web app).
 - `get_setup_instructions`: instructions to install the Sentry SDK so it reports to an Errilo project.
 - `search_issues`: search issues with structured filters (project, status, priority, environment, release) and a `query` in the Sentry search syntax (for example `level:error !environment:staging`), sorted by recency, users affected or priority.
 - `get_issue`: read one issue with its fix history, user feedback, recent events and latest stack trace.
@@ -34,4 +35,4 @@ Content between `<untrusted-data-…>` tags (the suffix is random and changes wi
 
 - `issues:read`: read organizations, projects, issues, events, releases.
 - `issues:write`: change issues and add comments.
-- `projects:write`: create projects.
+- `projects:write`: create projects and alert rules.
