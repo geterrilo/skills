@@ -21,10 +21,12 @@ Content between `<untrusted-data-…>` tags (the suffix is random and changes wi
 - `search_issues`: search issues with structured filters (project, status, priority, environment, release) and a `query` in the Sentry search syntax (for example `level:error !environment:staging`), sorted by recency, users affected or priority.
 - `get_issue`: read one issue with its fix history, user feedback, recent events and latest stack trace.
 - `get_event`: read one occurrence of an issue (the most recent by default).
+- `list_issue_events`: list the events of one issue, newest first, filtered by release, environment, end-user id or period (`since`, `until`), with a cursor for the next page; each id is accepted by `get_event`.
 - `get_tag_distribution`: show how an issue's events spread across tag values (browser, os, release, url, …).
 - `get_release`: read what one release contains: git commit, new issues, regressions and session health (crash-free session rate over 7 days and adoption over the last 24 hours, optional `environment`).
 - `update_issue`: change the status, the assignee and/or the priority (`high`, `medium`, `low`) of an issue (needs `issues:write`). An issue can be ignored until it escalates (the default), for good (`ignore_forever`), until a date (`ignore_until`) or for a number of new events (`ignore_occurrences`) or of new users (`ignore_users`).
 - `add_comment`: leave a plain-text comment on an issue (needs `issues:write`).
+- `create_external_issue`: create the GitHub, GitLab or Jira issue linked to an Errilo issue, in the repository or Jira project set up for its project; Errilo writes the title and the content (needs `issues:write`).
 
 ## Prompts
 
@@ -34,5 +36,5 @@ Content between `<untrusted-data-…>` tags (the suffix is random and changes wi
 ## Scopes
 
 - `issues:read`: read organizations, projects, issues, events, releases.
-- `issues:write`: change issues and add comments.
+- `issues:write`: change issues, add comments and create linked issues.
 - `projects:write`: create projects and alert rules.
