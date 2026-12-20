@@ -1,6 +1,6 @@
 # Errilo skills
 
-Agent Skills that teach an AI coding agent to work with [Errilo](https://errilo.com), the European error tracker compatible with the Sentry SDKs, through the Errilo MCP server. This repository is also a Claude Code plugin marketplace.
+Agent Skills that teach an AI coding agent to work with [Errilo](https://errilo.com), the European error tracker compatible with the Sentry SDKs that also flags the known vulnerabilities of what runs in production, through the Errilo MCP server. This repository is also a Claude Code plugin marketplace.
 
 | Skill                                                                      | What it does                                                                                                                                                                                |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
