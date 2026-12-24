@@ -181,7 +181,7 @@ Run the existing tests, the linter and the type checker after the change.
 
 ## 4. Remove Sentry, only when the user asks
 
-Never as part of the trial. When the user explicitly asks to stop sending to Sentry for good: set the `dsn` option to the Errilo DSN, remove the dual-send code, `ERROR_TRACKERS` and the direct `@sentry/core` dependency if you added it, and keep the SDK: Errilo uses it. Point the source map upload to Errilo (https://errilo.com/en/source-maps/). Errilo keeps errors, user feedback and sessions, and drops traces, profiles, logs and replays: offer to turn those off as described in https://errilo.com/en/migrate-from-sentry/, without doing it unasked.
+Never as part of the trial. When the user explicitly asks to stop sending to Sentry for good: set the `dsn` option to the Errilo DSN, remove the dual-send code, `ERROR_TRACKERS` and the direct `@sentry/core` dependency if you added it, and keep the SDK: Errilo uses it. Keep the release name the project already uses and its CI: the same commands, pointed at Errilo (https://errilo.com/en/source-maps/). Move to `errilo-cli ship` only if the user asks, with `--release <existing name>`. Errilo keeps errors, user feedback and sessions, and drops traces, profiles, logs and replays: offer to turn those off as described in https://errilo.com/en/migrate-from-sentry/, without doing it unasked.
 
 ## 5. List the Sentry settings to recreate
 
