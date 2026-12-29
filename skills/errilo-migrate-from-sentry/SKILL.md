@@ -25,6 +25,8 @@ Then call `get_setup_instructions` with the project slug as `project` and the `f
 
 ## 3. Send to both, by default
 
+Only exception: a PHP project that keeps `sentry/sentry` 3.x or older cannot send to both (see PHP below).
+
 Two environment variables drive the trial:
 
 - `ERRILO_DSN`: the DSN of the Errilo project.
@@ -98,7 +100,12 @@ Then pass `transport=DualTransport` (the class) to `sentry_sdk.init`, next to th
 
 ### PHP
 
-Add a transport class, for example `src/Monitoring/DualTransport.php` (adapt the namespace to the autoloading of the project):
+First read the installed version of `sentry/sentry` in `composer.lock` (in a Laravel or Symfony project, the version of `sentry/sentry` itself, not of the bundle).
+
+- 4.x or 5.x: add the transport class below.
+- 3.x or older: never add this class to the project. These versions have another transport API, so the class stops the application. Propose first to upgrade the SDK (in a Laravel or Symfony project, `sentry/sentry-laravel` or `sentry/sentry-symfony` decides its version), then add the class. If the user prefers to keep the old SDK, propose the next section.
+
+For 4.x and 5.x, add a transport class, for example `src/Monitoring/DualTransport.php` (adapt the namespace to the autoloading of the project):
 
 ```php
 <?php
@@ -121,7 +128,7 @@ use Sentry\Transport\TransportInterface;
 final class DualTransport implements TransportInterface
 {
     /** @var list<HttpTransport> */
-    private array $transports = [];
+    private $transports = [];
 
     public function __construct(string $trackers, ?string $sentryDsn, ?string $erriloDsn)
     {
@@ -135,21 +142,25 @@ final class DualTransport implements TransportInterface
             $this->transports[] = new HttpTransport(
                 $options,
                 new HttpClient(Client::SDK_IDENTIFIER, Client::SDK_VERSION),
-                new PayloadSerializer($options),
+                new PayloadSerializer($options)
             );
         }
     }
 
     public function send(Event $event): Result
     {
-        $results = array_map(static fn (HttpTransport $transport) => $transport->send($event), $this->transports);
+        $results = array_map(static function (HttpTransport $transport) use ($event) {
+            return $transport->send($event);
+        }, $this->transports);
 
         return $results[0] ?? new Result(ResultStatus::skipped(), $event);
     }
 
     public function close(?int $timeout = null): Result
     {
-        $results = array_map(static fn (HttpTransport $transport) => $transport->close($timeout), $this->transports);
+        $results = array_map(static function (HttpTransport $transport) use ($timeout) {
+            return $transport->close($timeout);
+        }, $this->transports);
 
         return $results[0] ?? new Result(ResultStatus::success());
     }
@@ -162,9 +173,11 @@ If the configuration sets HTTP options (proxy, timeouts), add them to `new Optio
 - Laravel: add `'errilo' => ['dsn' => env('ERRILO_DSN'), 'trackers' => env('ERROR_TRACKERS', 'sentry,errilo')]` to `config/services.php` (not to `config/sentry.php`, which rejects unknown options), then in `register()` of `AppServiceProvider`:
 
   ```php
-  $this->app->extend(\Sentry\ClientBuilder::class, fn (\Sentry\ClientBuilder $builder) => $builder->setTransport(
-      new \App\Monitoring\DualTransport(config('services.errilo.trackers'), config('sentry.dsn'), config('services.errilo.dsn')),
-  ));
+  $this->app->extend(\Sentry\ClientBuilder::class, function (\Sentry\ClientBuilder $builder) {
+      return $builder->setTransport(
+          new \App\Monitoring\DualTransport(config('services.errilo.trackers'), config('sentry.dsn'), config('services.errilo.dsn'))
+      );
+  });
   ```
 
 - Symfony: declare the service at the end of `config/services.yaml` (a definition in another file is replaced by the `App\` resource), add `ERROR_TRACKERS=sentry,errilo` and `ERRILO_DSN=` to `.env`, and set `transport: App\Monitoring\DualTransport` under `options` in the Sentry bundle configuration, in each environment block (`when@prod`…) that configures Sentry:
@@ -176,6 +189,15 @@ If the configuration sets HTTP options (proxy, timeouts), add them to `new Optio
           $sentryDsn: '%env(SENTRY_DSN)%'
           $erriloDsn: '%env(ERRILO_DSN)%'
   ```
+
+#### Old PHP SDK that stays (3.x or older): Errilo instead of Sentry
+
+There is no dual send here: Sentry stops receiving as soon as the DSN changes. Explain it and do it only when the user agrees. This section then replaces what the other steps say about sending to both:
+
+- No transport class, no `ERRILO_DSN`, no `ERROR_TRACKERS`: the value of the existing DSN variable becomes the Errilo DSN, wherever the application runs. The user keeps the Sentry DSN at hand: putting it back is the only switch. If the DSN is written in a committed file, first move it to an environment variable.
+- SDK 1.x (`Raven_Client`): also set its `ca_cert` option to the certificates of the system, for example `'/etc/ssl/certs/ca-certificates.crt'` on Debian and Ubuntu. The certificates this SDK ships are too old for Errilo: without this option, no event arrives and the application says nothing.
+- Step 6: check Errilo only.
+- Step 7: the AGENTS.md line and the description say that Errilo replaced Sentry, without a trial, and how to go back (the Sentry DSN). Leave out the switch and how to finish.
 
 Run the existing tests, the linter and the type checker after the change.
 
@@ -198,6 +220,8 @@ Metric and performance alerts, cron and uptime monitors have no equivalent in Er
 
 ## 6. Check that both receive it
 
+Old PHP SDK that stays (step 3): Errilo only, with its DSN in the existing variable.
+
 Send a test error with the message `Errilo migration test` through the application's own Sentry setup, with `ERRILO_DSN` set and both destinations on: a temporary script or route that calls the SDK's capture function, then flushes. Then:
 
 - Errilo: call `search_issues` with the `project` and `query: "Errilo migration test"`. Events are processed asynchronously: retry a few times over about a minute before concluding. Call `get_event` with the `issue_id` to check that `release` and `environment` came through.
@@ -217,7 +241,7 @@ Update AGENTS.md (or CLAUDE.md if the repository uses it) with the Errilo sectio
 ## Rules
 
 - Sentry is read only: never create, change or delete anything in Sentry (projects, alert rules, integrations, members, keys, issues). Through its API, send only read requests.
-- Never stop sending to Sentry, remove its SDK setup or its DSN unless the user explicitly asks (step 4).
+- Never stop sending to Sentry, remove its SDK setup or its DSN unless the user explicitly asks (step 4) or agrees to replace it for an old PHP SDK that stays (step 3).
 - Never commit a DSN, a token or any other secret. Never print, commit or ask for `SENTRY_AUTH_TOKEN`; use a Sentry API token the user gives you only for read requests, and never write it to a file.
 - Never claim you recreated an alert rule unless `create_alert_rule` confirmed it, nor an integration: list the rest for the user.
 - When the setup is ambiguous (several DSNs, several applications, several environments), ask; do not guess.
