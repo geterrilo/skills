@@ -195,7 +195,7 @@ If the configuration sets HTTP options (proxy, timeouts), add them to `new Optio
 There is no dual send here: Sentry stops receiving as soon as the DSN changes. Explain it and do it only when the user agrees. This section then replaces what the other steps say about sending to both:
 
 - No transport class, no `ERRILO_DSN`, no `ERROR_TRACKERS`: the value of the existing DSN variable becomes the Errilo DSN, wherever the application runs. The user keeps the Sentry DSN at hand: putting it back is the only switch. If the DSN is written in a committed file, first move it to an environment variable.
-- SDK 1.x (`Raven_Client`): also set its `ca_cert` option to the certificates of the system, for example `'/etc/ssl/certs/ca-certificates.crt'` on Debian and Ubuntu. The certificates this SDK ships are too old for Errilo: without this option, no event arrives and the application says nothing.
+- SDK 1.x (`Raven_Client`): the certificates it ships are too old for Errilo. On Debian and Ubuntu, curl also reads those of the system, so nothing else changes. On CentOS, Red Hat, AlmaLinux and the like, also set its `ca_cert` option to `'/etc/pki/tls/certs/ca-bundle.crt'`: without it, no event arrives and the application says nothing. Ask which system runs in production if the repository does not tell.
 - Step 6: check Errilo only.
 - Step 7: the AGENTS.md line and the description say that Errilo replaced Sentry, without a trial, and how to go back (the Sentry DSN). Leave out the switch and how to finish.
 
